@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "treziad"
+version = "0.1.0"
+description = "Bayesian CARMA noise modelling of pulsar timing residuals with Kalman filtering."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Hippolyte Quelquejay" }, { name = "Luc de Montella" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "astropy",
+    "matplotlib",
+    "corner",
+    "tqdm",
+]
+
+[tool.setuptools.packages.find]
+include = ["treziad*"]
+
+[tool.setuptools.package-data]
+"treziad.backends" = ["*.c"]

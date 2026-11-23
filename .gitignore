@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Compiled C backend (built locally)
+*.so
+*.o
+
+# Environments
+.venv/
+venv/
+.env
+
+# Jupyter / IDE / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Data and outputs
+*.log
+
+# Keep example data
+!examples/data/*.pkl

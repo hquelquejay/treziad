@@ -12,16 +12,6 @@ from scipy.linalg import expm
 
 from . import utils
 
-# ---- pathology guard ---------------
-
-def _roots_ok(roots, sep_min=1e-3):
-        """
-        Return False if any root is near-degenerate.
-
-        Near-degenerate: two roots closer than sep_min (Vandermonde blow-up).
-        """
-        return utils.check_sep(roots, sep_min)
-
 # ---- root / polynomial utilities --------------------------------
 
 def roots_from_theta(root_theta, order):
@@ -60,23 +50,6 @@ class CARMA:
 
     def __init__(self, sigma_2: float):
         self.sigma_2 = sigma_2
-
-    @classmethod
-    def from_coefficients(
-        cls,
-        alphas: np.ndarray,
-        betas: np.ndarray,
-        sigma_2: float,
-    ):
-        obj = cls(sigma_2)
-
-        obj.alphas = np.asarray(alphas, dtype=float)
-        obj.betas  = np.asarray(betas, dtype=float)
-        obj.p = obj.alphas.shape[0]
-        obj.q = obj.betas.shape[0] - 1
-        obj.ar_roots = np.linalg.eigvals(obj.A)
-        obj.b_tilde  = obj.b @ obj.U
-        return obj
 
     @classmethod
     def from_roots(
@@ -131,7 +104,7 @@ class CARMA:
         """
         ar_roots = roots_from_theta(ar_theta, p)
 
-        if (not _roots_ok(ar_roots)):
+        if (not utils.check_sep(ar_roots, 1e-3)):
                     # Ensure stationarity
                     return None
 
@@ -139,7 +112,7 @@ class CARMA:
             ma_roots = np.empty(0)
         else:
             ma_roots = roots_from_theta(ma_theta, q)
-            if (not _roots_ok(ma_roots)):
+            if (not utils.check_sep(ma_roots, 1e-3)):
                 # Ensure minimum phase of the CARMA
                 return None
 
@@ -170,10 +143,6 @@ class CARMA:
         """Rotation matrix to diagonalize A."""
         return self.ar_roots ** np.arange(self.p)[:, None]
 
-    # @cached_property
-    # def U_inv(self):
-    #     return np.linalg.inv(self.U)
-
     @cached_property
     def b(self):
         """Measurement vector."""
@@ -196,8 +165,6 @@ class CARMA:
                 1 - np.conj(self.ar_roots[:, None]) / self.ma_roots[None, :],
                 axis=1
         )
-        # num = np.prod(self.ar_roots[:, None] - self.ma_roots[None, :], axis=1)
-        # return num / np.prod(-self.ma_roots)
 
     @cached_property
     def J(self):

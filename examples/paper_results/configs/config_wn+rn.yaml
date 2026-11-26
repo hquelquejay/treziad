@@ -1,0 +1,69 @@
+### Data
+PSR_SEED: 42
+Tobs:  15.0            # years
+ntoas: 825             # for close to weekly cadence
+
+backend_config:
+  # Backends with more than one sub-band get an ECORR injected.
+  NUPPI.1400:
+    sub_bands: [1300, 1500] # , 1600]
+    p: 0.5
+    RMS: 1.0e-6
+    log10_ecorr: -6.
+
+  NUPPI.2200:
+    sub_bands: [2200]
+    p: 0.5
+    RMS: 1.0e-6
+    efac: 1.2
+  
+known_wn_pars: []
+
+### Data model
+tm_marginalize: true
+
+CARMA_COMPS:
+  - name: carma_ach
+    weight: acr_weight # name of the function
+    inject_order: [3, 0]
+    # one complex-conjugate pair: -gamma +/- i*omega
+    inject_ar_roots: 
+      # before log (-gamma +/- i omega)
+      - 0.5 # gamma
+      - 2. # omega
+      - 1.5 
+    inject_ma_roots: []
+      # - 1
+      # - 2
+      # before log
+      # - 1.
+    inject_log_sigma2: 5.
+    max_order: 5
+    searched: True
+  - name: carma_dmv
+    weight: dmv_weight # name of the function
+    inject_order: [0, 0]
+    # one complex-conjugate pair: -gamma +/- i*omega
+    inject_ar_roots: []
+    inject_ma_roots: []
+    inject_log_sigma2: null
+    max_order: 5
+    searched: True
+
+MEAN_COMPS:
+  # - name: sine
+  #   delay_func: sine_delay
+  #   inject_pars:
+  #     - 3.0e-6 # NOTE: .0 compulsory otherwise, treated as string
+  #     - 0.3
+  #   bounds: [[0, 20], [.1, 3]]
+
+### SAMPLER
+
+N_CHAINS:  8
+T_MAX:     80
+N_BURN:    100000
+N_SAMPLES: 100000
+THIN:      2
+
+backend: c

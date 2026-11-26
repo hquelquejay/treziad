@@ -1,0 +1,48 @@
+MEAN_COMPS: []
+N_BURN: 100000
+N_CHAINS: 8
+N_SAMPLES: 100000
+PL_COMPS:
+- Flow_factor: 0.2
+  Fmax: 1.0e-07
+  color: red
+  fakepta_key: RN
+  gamma: 4.33
+  inject: true
+  inject_above: 1
+  log10_A: -14.17
+  max_order: 5
+  name: RN
+  noisedict_prefix: red_noise
+  search: true
+- Flow_factor: 0.2
+  Fmax: 1.0e-07
+  color: blue
+  fakepta_key: DM
+  gamma: 3.0
+  inject: false
+  log10_A: -13.2
+  max_order: 5
+  name: DM
+  noisedict_prefix: dm_gp
+  search: true
+PSR_SEED: 42
+SEED: 49
+THIN: 2
+T_MAX: 80.0
+Tobs: 15.0
+backend: c
+backend_config:
+  NUPPI.1400:
+    RMS: 1.0e-06
+    p: 0.5
+    sub_bands:
+    - 1400
+  NUPPI.2200:
+    RMS: 1.0e-06
+    p: 0.5
+    sub_bands:
+    - 2200
+known_wn_pars: []
+ntoas: 825
+tm_marginalize: true

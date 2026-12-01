@@ -1,8 +1,8 @@
 """
 pl_recovery.py — Injection/recovery demo: a classical power-law (PL) signal is
 injected into a simulated pulsar (fakepta) and recovered with the CARMA
-product-space search (treziad). The recovered PSD and the smoothed
-reconstruction are displayed, nothing is written to disk.
+product-space search. The recovered PSD and the smoothed reconstruction 
+are displayed.
 
 Runs as is with the defaults set below (config, seed), and accepts the config
 and the seed on the command line:
@@ -28,29 +28,29 @@ import matplotlib.pyplot as plt
 import numpy as np
 import yaml
 from fakepta.fake_pta import make_fake_array
+# Helpers of the paper scripts
+from utils import (FUNCTIONS, get_tyears_from_toas, make_pl_psd,
+                   marginal_smoothing, noisedict_from_backend_config,
+                   prepare_mean_comps, prepare_pl_comps, rescale_psr_props,
+                   rescalePL_log10A, wn_psd)
+
 from treziad.components import CARMAComponent, MuComponent, TimingModel
 from treziad.model import Model
 from treziad.postprocess import ProcessResults
 from treziad.utils import YR_TO_S
 from treziad.white_noise import WhiteNoise, convertNoisedictUnits
 
-# Helpers of the paper scripts (utils.py, next to this file)
-from utils import (FUNCTIONS, marginal_smoothing, get_tyears_from_toas, make_pl_psd,
-                   noisedict_from_backend_config, prepare_mean_comps,
-                   prepare_pl_comps, rescale_psr_props, rescalePL_log10A,
-                   wn_psd)
-
 # =====================================================================
 # Default settings
 # =====================================================================
 HERE = Path(__file__).resolve().parent
-DEFAULT_CONFIG = HERE / "configs" / "PL_config.yaml"   
+DEFAULT_CONFIG = HERE / "configs" / "PL_config_g4.33.yaml"   
 DEFAULT_SEED = 42
 QUANTILES = (0.16, 0.84)       # credible interval of the displayed PSD
 N_SMOOTH = 100                 # posterior samples used for the smoothing
 
-# Frequency weight of each power law, keyed by fakepta injection key (see
-# utils.py): RN achromatic, DM (1400 MHz / f)^2, Sv (1400 MHz / f)^4
+# Frequency weight of each power law, keyed by fakepta injection key: 
+# RN achromatic, DM (1400 MHz / f)^2, Sv (1400 MHz / f)^4
 WEIGHT_FUNCS = {'RN': FUNCTIONS['acr_weight'],
                 'DM': FUNCTIONS['dmv_weight'],
                 'Sv': FUNCTIONS['sv_weight']}

@@ -78,3 +78,20 @@ model = Model([red, dm], wn, timing_model=TimingModel(psr.Mmat),
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Citation
+
+If you use `treziad` in your research, please cite
+[Quelquejay Leclere & de Montella (2026)](https://arxiv.org/abs/2612.04153):
+
+```bibtex
+@article{Leclere:2026hhf,
+    author = "Quelquejay Leclere, Hippolyte and de Montella, Luc",
+    title = "{State-space modeling and Bayesian inference for pulsar timing data with CARMA processes}",
+    eprint = "2612.04153",
+    archivePrefix = "arXiv",
+    primaryClass = "astro-ph.IM",
+    month = "12",
+    year = "2026"
+}
+```

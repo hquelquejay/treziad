@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "treziad: Bayesian noise modelling of pulsar timing residuals with state-space models"
+type: software
+authors:
+  - family-names: "Quelquejay Leclere"
+    given-names: "Hippolyte"
+  - family-names: "Montella"
+    name-particle: "de"
+    given-names: "Luc"
+repository-code: "https://github.com/hquelquejay/treziad"
+license: MIT
+keywords:
+  - pulsar timing arrays
+  - state-space models
+  - Kalman filter
+  - CARMA processes
+  - Bayesian inference
+preferred-citation:
+  type: article
+  title: "State-space modeling and Bayesian inference for pulsar timing data with CARMA processes"
+  authors:
+    - family-names: "Quelquejay Leclere"
+      given-names: "Hippolyte"
+    - family-names: "Montella"
+      name-particle: "de"
+      given-names: "Luc"
+  year: 2026
+  month: 12
+  status: preprint
+  doi: "10.48550/arXiv.2612.04153"
+  url: "https://arxiv.org/abs/2612.04153"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.04153"
+      description: "arXiv preprint (astro-ph.IM)"
